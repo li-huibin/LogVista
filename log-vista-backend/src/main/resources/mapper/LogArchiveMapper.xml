@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lhb.logvista.mapper.LogArchiveMapper">
+
+    <resultMap id="LogArchiveResultMap" type="com.lhb.logvista.entity.LogArchive">
+        <id property="id" column="id"/>
+        <result property="archiveDate" column="archive_date"/>
+        <result property="filePath" column="file_path"/>
+        <result property="fileName" column="file_name"/>
+        <result property="archiveStartTime" column="archive_start_time"/>
+        <result property="archiveEndTime" column="archive_end_time"/>
+        <result property="fileSize" column="file_size"/>
+        <result property="recordCount" column="record_count"/>
+        <result property="status" column="status"/>
+        <result property="errorMessage" column="error_message"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.lhb.logvista.entity.LogArchive">
+        INSERT INTO log_archive (archive_date, file_path, file_name, archive_start_time, archive_end_time, file_size, record_count, status, error_message, created_at, updated_at)
+        VALUES (#{archiveDate}, #{filePath}, #{fileName}, #{archiveStartTime}, #{archiveEndTime}, #{fileSize}, #{recordCount}, #{status}, #{errorMessage}, #{createdAt}, #{updatedAt})
+    </insert>
+
+    <update id="update" parameterType="com.lhb.logvista.entity.LogArchive">
+        UPDATE log_archive
+        SET file_path = #{filePath}, file_name = #{fileName}, archive_start_time = #{archiveStartTime}, archive_end_time = #{archiveEndTime}, file_size = #{fileSize}, record_count = #{recordCount}, status = #{status}, error_message = #{errorMessage}, updated_at = #{updatedAt}
+        WHERE id = #{id}
+    </update>
+
+    <select id="selectById" parameterType="java.lang.Long" resultMap="LogArchiveResultMap">
+        SELECT * FROM log_archive WHERE id = #{id}
+    </select>
+
+    <select id="selectByArchiveDate" parameterType="java.time.LocalDate" resultMap="LogArchiveResultMap">
+        SELECT * FROM log_archive WHERE archive_date = #{archiveDate}
+    </select>
+
+    <select id="selectAll" resultMap="LogArchiveResultMap">
+        SELECT * FROM log_archive ORDER BY archive_date DESC
+    </select>
+
+    <select id="selectByDateRange" resultMap="LogArchiveResultMap">
+        SELECT * FROM log_archive WHERE archive_date BETWEEN #{startDate} AND #{endDate} ORDER BY archive_date DESC
+    </select>
+
+    <select id="countByStatus" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM log_archive WHERE status = #{status}
+    </select>
+
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM log_archive WHERE id = #{id}
+    </delete>
+
+    <delete id="deleteByDateBefore" parameterType="java.time.LocalDate">
+        DELETE FROM log_archive WHERE archive_date &lt; #{date}
+    </delete>
+
+    <select id="getTotalArchiveSize" resultType="java.lang.Long">
+        SELECT COALESCE(SUM(file_size), 0) FROM log_archive
+    </select>
+
+    <select id="getTotalArchiveCount" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM log_archive
+    </select>
+
+    <select id="getRecordCountByDateRange" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM logs WHERE created_at BETWEEN #{startDate} AND #{endDate}
+    </select>
+
+    <select id="selectByFileName" parameterType="java.lang.String" resultMap="LogArchiveResultMap">
+        SELECT * FROM log_archive WHERE file_name = #{fileName} limit 1
+    </select>
+
+    <select id="selectByFileNames" resultMap="LogArchiveResultMap">
+        SELECT * FROM log_archive WHERE file_name IN
+        <foreach collection="fileNames" item="name" open="(" separator="," close=")">
+            #{name}
+        </foreach>
+    </select>
+
+</mapper>

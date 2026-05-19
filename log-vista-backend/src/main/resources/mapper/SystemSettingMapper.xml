@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lhb.logvista.mapper.SystemSettingMapper">
+
+    <insert id="insert" parameterType="com.lhb.logvista.entity.SystemSetting">
+        INSERT INTO system_settings (category, setting_key, setting_value, description, created_at, updated_at) 
+        VALUES (#{category}, #{settingKey}, #{settingValue}, #{description}, #{createdAt}, #{updatedAt})
+    </insert>
+
+    <update id="update" parameterType="com.lhb.logvista.entity.SystemSetting">
+        UPDATE system_settings 
+        SET setting_value = #{settingValue}, description = #{description}, updated_at = #{updatedAt}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="Long">
+        DELETE FROM system_settings WHERE id = #{id}
+    </delete>
+
+    <select id="selectById" parameterType="Long" resultType="com.lhb.logvista.entity.SystemSetting">
+        SELECT * FROM system_settings WHERE id = #{id}
+    </select>
+
+    <select id="selectByCategoryAndKey" resultType="com.lhb.logvista.entity.SystemSetting">
+        SELECT * FROM system_settings WHERE category = #{category} AND setting_key = #{settingKey}
+    </select>
+
+    <select id="selectByCategory" resultType="com.lhb.logvista.entity.SystemSetting">
+        SELECT * FROM system_settings WHERE category = #{category}
+    </select>
+
+    <select id="selectAll" resultType="com.lhb.logvista.entity.SystemSetting">
+        SELECT * FROM system_settings
+    </select>
+
+    <insert id="upsert">
+        INSERT INTO system_settings (category, setting_key, setting_value, created_at, updated_at)
+        VALUES (#{category}, #{settingKey}, #{settingValue}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+        ON DUPLICATE KEY UPDATE setting_value = #{settingValue}, updated_at = CURRENT_TIMESTAMP
+    </insert>
+
+    <select id="getSettingValue" resultType="String">
+        SELECT setting_value FROM system_settings WHERE category = #{category} AND setting_key = #{settingKey}
+    </select>
+
+</mapper>

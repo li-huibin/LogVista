@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Chinese SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #f0f2f5;
+  color: #262626;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+.ant-layout {
+  background: #f0f2f5 !important;
+}
+
+.log-severity-error {
+  color: #ff4d4f;
+  font-weight: 600;
+}
+
+.log-severity-warn {
+  color: #faad14;
+  font-weight: 600;
+}
+
+.log-severity-info {
+  color: #1890ff;
+  font-weight: 500;
+}
+
+.log-severity-debug {
+  color: #8c8c8c;
+  font-weight: 500;
+}
+
+.log-severity-trace {
+  color: #d9d9d9;
+  font-weight: 400;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-pulse-slow {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}

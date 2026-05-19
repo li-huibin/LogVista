@@ -1,0 +1,13 @@
+# 忽略所有 .log 文件
+*.log
+# 忽略特定名称的日志文件
+logs/
+# 忽略所有 .idea 目录
+.idea/
+# 或略打包文件
+target/
+# jrebel相关jar包
+jrebel*.jar
+# 或略运行配置文件
+.run/
+node_modules/

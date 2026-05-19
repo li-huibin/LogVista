@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lhb.logvista.mapper.LogSourceMapper">
+
+    <select id="selectById" parameterType="Long" resultType="com.lhb.logvista.entity.LogSource">
+        SELECT * FROM log_sources WHERE id = #{id}
+    </select>
+
+    <select id="selectAll" resultType="com.lhb.logvista.entity.LogSource">
+        SELECT * FROM log_sources ORDER BY created_at DESC
+    </select>
+
+    <select id="selectByStatus" parameterType="String" resultType="com.lhb.logvista.entity.LogSource">
+        SELECT * FROM log_sources WHERE status = #{status} ORDER BY created_at DESC
+    </select>
+
+    <insert id="insert" parameterType="com.lhb.logvista.entity.LogSource">
+        INSERT INTO log_sources (name, type, host, port, path, username, password, status, description, created_at, updated_at)
+        VALUES (#{name}, #{type}, #{host}, #{port}, #{path}, #{username}, #{password}, #{status}, #{description}, #{createdAt}, #{updatedAt})
+    </insert>
+
+    <update id="update" parameterType="com.lhb.logvista.entity.LogSource">
+        UPDATE log_sources SET
+        name = #{name},
+        type = #{type},
+        host = #{host},
+        port = #{port},
+        path = #{path},
+        username = #{username},
+        password = #{password},
+        status = #{status},
+        description = #{description},
+        updated_at = #{updatedAt}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="Long">
+        DELETE FROM log_sources WHERE id = #{id}
+    </delete>
+
+    <update id="updateStatus">
+        UPDATE log_sources SET status = #{status}, updated_at = CURRENT_TIMESTAMP WHERE id = #{id}
+    </update>
+</mapper>

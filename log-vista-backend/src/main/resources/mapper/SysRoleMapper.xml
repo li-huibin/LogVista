@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lhb.logvista.mapper.SysRoleMapper">
+
+    <resultMap id="SysRoleResultMap" type="com.lhb.logvista.entity.SysRole">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="code" column="code"/>
+        <result property="description" column="description"/>
+        <result property="status" column="status"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <select id="selectAll" resultMap="SysRoleResultMap">
+        SELECT * FROM sys_role ORDER BY id ASC
+    </select>
+
+    <select id="selectById" parameterType="Long" resultMap="SysRoleResultMap">
+        SELECT * FROM sys_role WHERE id = #{id}
+    </select>
+
+    <select id="selectByCode" parameterType="String" resultMap="SysRoleResultMap">
+        SELECT * FROM sys_role WHERE code = #{code}
+    </select>
+
+    <select id="selectByUserId" parameterType="Long" resultMap="SysRoleResultMap">
+        SELECT r.* FROM sys_role r
+        JOIN sys_user_role ur ON r.id = ur.role_id
+        WHERE ur.user_id = #{userId}
+    </select>
+
+    <insert id="insert" parameterType="com.lhb.logvista.entity.SysRole">
+        INSERT INTO sys_role (name, code, description, status, created_at, updated_at)
+        VALUES (#{name}, #{code}, #{description}, #{status}, NOW(), NOW())
+    </insert>
+
+    <update id="update" parameterType="com.lhb.logvista.entity.SysRole">
+        UPDATE sys_role SET
+            name = #{name},
+            code = #{code},
+            description = #{description},
+            status = #{status},
+            updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="Long">
+        DELETE FROM sys_role WHERE id = #{id}
+    </delete>
+
+</mapper>

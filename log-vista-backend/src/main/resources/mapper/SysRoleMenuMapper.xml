@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lhb.logvista.mapper.SysRoleMenuMapper">
+
+    <resultMap id="SysRoleMenuResultMap" type="com.lhb.logvista.entity.SysRoleMenu">
+        <id property="id" column="id"/>
+        <result property="roleId" column="role_id"/>
+        <result property="menuId" column="menu_id"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <select id="selectByRoleId" parameterType="Long" resultMap="SysRoleMenuResultMap">
+        SELECT * FROM sys_role_menu WHERE role_id = #{roleId}
+    </select>
+
+    <insert id="insert" parameterType="com.lhb.logvista.entity.SysRoleMenu">
+        INSERT INTO sys_role_menu (role_id, menu_id, created_at)
+        VALUES (#{roleId}, #{menuId}, NOW())
+    </insert>
+
+    <delete id="deleteByRoleId" parameterType="Long">
+        DELETE FROM sys_role_menu WHERE role_id = #{roleId}
+    </delete>
+
+    <delete id="deleteByRoleIdAndMenuIds" parameterType="map">
+        DELETE FROM sys_role_menu WHERE role_id = #{roleId} AND menu_id IN
+        <foreach collection="menuIds" item="menuId" open="(" separator="," close=")">
+            #{menuId}
+        </foreach>
+    </delete>
+
+    <insert id="batchInsert" parameterType="map">
+        INSERT INTO sys_role_menu (role_id, menu_id, created_at)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.roleId}, #{item.menuId}, NOW())
+        </foreach>
+    </insert>
+
+</mapper>

@@ -1,0 +1,106 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: log-vista-backend
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/logvista?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  sql:
+    init:
+      mode: always
+  redis:
+    host: 10.101.2.151
+    port: 6379
+    timeout: 10000ms
+    database: 4
+    password: A3BYTMnK4h
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 2
+
+  mail:
+    host: smtp.qq.com
+    port: 465
+    username: 951755155@qq.com
+    password: omqerxcjmrxbbedj
+    protocol: smtp
+    default-encoding: UTF-8
+    properties:
+      mail:
+        smtp:
+          auth: true
+          ssl:
+            enable: true
+
+  Jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    serialization:
+      write-dates-as-timestamps: false
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.lhb.logvista.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+jwt:
+  secret: log-vista-jwt-secret-key-2024-log-management-system
+  expiration: 86400000
+
+logging:
+  level:
+    com.lhb.logvista: DEBUG
+    org.mybatis: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+knife4j:
+  # 基础文档配置
+  api-info:
+    title: 日志平台
+    description: 日志平台项目
+    version: 1.0.0
+    # 联系人信息（规范，便于前后端、测试沟通）
+    contact:
+      name: lihuibin
+      url: https://blog.lihuibin.top
+      email: 951755155@qq.com
+  # 接口扫描配置（默认扫描所有Controller，可自定义）
+  scan:
+    base-package: com.lhb.logvista.controller # 扫描Controller所在包路径
+    # 排除不需要生成文档的接口路径（可选）
+    exclude-path: /error,/health
+
+alert:
+  monitor:
+    enabled: true
+    interval: 10000
+    core-pool-size: 5
+    max-pool-size: 10
+    queue-capacity: 100
+  email:
+    enabled: true
+    smtp-host: smtp.qq.com
+    smtp-port: 465
+    username: 951755155@qq.com
+    password: omqerxcjmrxbbedj
+    from: 951755155@qq.com
+  webhook:
+    enabled: true
+    url: https://your-webhook-endpoint.com/alerts
+    timeout: 5000
+  sms:
+    enabled: true
+    api-url: https://your-sms-api.com/send
+    api-key: your-sms-api-key
+    api-secret: your-sms-api-secret

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lhb.logvista.mapper.AlertRuleMapper">
+
+    <resultMap id="AlertRuleResultMap" type="com.lhb.logvista.entity.AlertRule">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="severity" column="severity"/>
+        <result property="pattern" column="pattern"/>
+        <result property="threshold" column="threshold"/>
+        <result property="timeWindow" column="time_window"/>
+        <result property="enabled" column="enabled"/>
+        <result property="notificationChannels" column="notification_channels"/>
+        <result property="groupId" column="group_id"/>
+        <result property="groupName" column="group_name"/>
+        <result property="description" column="description"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <select id="selectById" parameterType="Long" resultMap="AlertRuleResultMap">
+        SELECT ar.*, ag.name as group_name
+        FROM alert_rules ar
+        LEFT JOIN alert_groups ag ON ar.group_id = ag.id
+        WHERE ar.id = #{id}
+    </select>
+
+    <select id="selectAll" resultMap="AlertRuleResultMap">
+        SELECT ar.*, ag.name as group_name
+        FROM alert_rules ar
+        LEFT JOIN alert_groups ag ON ar.group_id = ag.id
+        ORDER BY ar.created_at DESC
+    </select>
+
+    <select id="selectByEnabled" parameterType="Boolean" resultMap="AlertRuleResultMap">
+        SELECT ar.*, ag.name as group_name
+        FROM alert_rules ar
+        LEFT JOIN alert_groups ag ON ar.group_id = ag.id
+        WHERE ar.enabled = #{enabled}
+        ORDER BY ar.created_at DESC
+    </select>
+
+    <insert id="insert" parameterType="com.lhb.logvista.entity.AlertRule">
+        INSERT INTO alert_rules (name, severity, pattern, threshold, time_window, enabled, notification_channels, group_id, description, created_at, updated_at)
+        VALUES (#{name}, #{severity}, #{pattern}, #{threshold}, #{timeWindow}, #{enabled}, #{notificationChannels}, #{groupId}, #{description}, #{createdAt}, #{updatedAt})
+    </insert>
+
+    <update id="update" parameterType="com.lhb.logvista.entity.AlertRule">
+        UPDATE alert_rules SET
+        name = #{name},
+        severity = #{severity},
+        pattern = #{pattern},
+        threshold = #{threshold},
+        time_window = #{timeWindow},
+        enabled = #{enabled},
+        notification_channels = #{notificationChannels},
+        group_id = #{groupId},
+        description = #{description},
+        updated_at = #{updatedAt}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="Long">
+        DELETE FROM alert_rules WHERE id = #{id}
+    </delete>
+
+    <update id="updateEnabled">
+        UPDATE alert_rules SET enabled = #{enabled}, updated_at = CURRENT_TIMESTAMP WHERE id = #{id}
+    </update>
+</mapper>

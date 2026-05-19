@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="pg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#52c41a"/>
+      <stop offset="50%" stop-color="#1890ff"/>
+      <stop offset="100%" stop-color="#722ed1"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#161b22"/>
+    </linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="45" fill="url(#bg)" stroke="url(#pg)" stroke-width="2"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="url(#pg)" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <circle cx="50" cy="50" r="8" fill="url(#pg)"/>
+  <path d="M15 50 L30 50 M70 50 L85 50" stroke="url(#pg)" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+  <path d="M50 15 L50 30 M50 70 L50 85" stroke="url(#pg)" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+  <path d="M22 22 L28 22 L28 32 L22 32 Z" fill="#52c41a" opacity="0.8"/>
+  <path d="M72 22 L78 22 L78 28 L72 28 Z" fill="#1890ff" opacity="0.8"/>
+  <path d="M22 68 L28 68 L28 78 L22 78 Z" fill="#722ed1" opacity="0.8"/>
+  <path d="M72 72 L78 72 L78 82 L72 82 Z" fill="#faad14" opacity="0.8"/>
+  <path d="M38 62 L42 62 L42 66 L38 66 Z" fill="white" opacity="0.5"/>
+  <path d="M58 62 L60 62 L60 65 L58 65 Z" fill="white" opacity="0.3"/>
+  <path d="M62 62 L64 62 L64 64 L62 64 Z" fill="white" opacity="0.2"/>
+</svg>
