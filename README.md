@@ -6,7 +6,7 @@ LogVista 是一款企业级日志管理与分析平台，提供日志采集、�
 
 - **log-vista**: 前端可视化展示平台
 - **log-vista-backend**: 后端服务API
-- **log-agent**: 日志采集Agent
+- **log-agent**: 日志采集Agent  项目地址：https://github.com/li-huibin/log_agent.git
 
 ## 技术栈
 
@@ -129,6 +129,7 @@ npm run dev
 ```bash
 -javaagent:log-agent.jar="enabled=true;serverUrl=http://localhost:9000/api/logs;batchSize=50"
 ```
+详细使用说明请参考：https://github.com/li-huibin/log_agent.git
 
 ## 项目结构
 
